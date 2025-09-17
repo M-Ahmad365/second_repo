@@ -9,12 +9,19 @@ int main(){
     cin>>pattern;
 
     int pos=-1;
-    for(int i=0;i<=text.length()-pattern.length();i++){
-        int j=0;
-        while(j<pattern.length() && text[i+j]==pattern[j]) j++;
-        if(j==pattern.length()){
-            pos=i;
-            break;
+
+    // special case: empty pattern
+    if(pattern.length()==0){
+        pos=0;
+    }
+    else{
+        for(int i=0;i<=text.length()-pattern.length();i++){
+            int j=0;
+            while(j<pattern.length() && text[i+j]==pattern[j]) j++;
+            if(j==pattern.length()){
+                pos=i;
+                break;
+            }
         }
     }
 
